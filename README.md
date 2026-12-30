@@ -54,4 +54,6 @@ See `docs/project-brief.md` for the design and `docs/backlog.md` for what's next
 
 ## License
 
-Apache-2.0
+Copyright 2026 Elizabeth Simonian Keleshian
+
+Licensed under the Apache License, Version 2.0. See `LICENSE`.
