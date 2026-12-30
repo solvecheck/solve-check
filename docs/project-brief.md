@@ -2,6 +2,8 @@
 
 Name decided Dec 30, 2026, after a search and package-name check. "Crosscheck" was dropped: crowded search results and already taken on PyPI.
 
+Ownership decided Dec 30, 2026: Elizabeth Simonian Keleshian owns Solvecheck personally and holds the copyright. The Apache-2.0 license lets anyone use it, including Kairo, as long as they keep the license and copyright notices.
+
 ## What it is
 
 An open-source Python library and CLI that verifies AI-generated math answers using independent, deterministic checks. Given a problem and a model's answer, it returns a verdict (pass, fail, or inconclusive) with the evidence behind it.
@@ -105,7 +107,7 @@ Almost nobody searches for the tool category ("llm math benchmark", "math verifi
 
 | Decision | Default I'm running with | Revisit when |
 |---|---|---|
-| Where the repo lives | Personal GitHub account, since the role asks for a project I own | Before first push |
+| Where the repo lives | The `solvecheck` GitHub organization (decided) | Only if ownership changes |
 | License | Apache-2.0 | Before first push |
 | Name | Solvecheck (decided) | Only if a trademark or domain check fails |
 | Public from day one, or private until v0.1 | Public | Before first push |
