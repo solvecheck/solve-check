@@ -37,6 +37,23 @@ verdict.evidence  # {"claimed": ..., "reference": ..., "difference": "-x"}
 
 A simplifier that fails to reduce a difference to zero has not shown two expressions differ. Solvecheck reports that as `inconclusive`, never as `fail`.
 
+## Time limits
+
+Symbolic work can run for a very long time on awkward input. Wrap any checker in `WithTimeout`, and a check that overruns its limit comes back as `inconclusive` instead of hanging:
+
+```python
+from solvecheck import Claim, Problem, SymbolicEquivalence, WithTimeout
+
+checker = WithTimeout(SymbolicEquivalence(), seconds=2)
+problem = Problem(statement="Expand", reference="(x + 1)^1000 * (x + 2)^1000")
+
+verdict = checker.check(problem, Claim(answer="(x^2 + 3*x + 2)^1000 + 1"))
+verdict.outcome  # inconclusive
+verdict.reason  # "timed out at the 2 second limit"
+```
+
+The default limit is 5 seconds. On the main thread of a Linux or macOS process the check is interrupted and stops. Anywhere else (a worker thread, Windows) the wrapper stops waiting at the limit and the abandoned check runs on in a background thread until it finishes or the process exits.
+
 ## Input is never evaluated
 
 Model output is untrusted text. Solvecheck parses it with a whitelist parser that builds expressions node by node. It never calls `eval`, and it never hands input to a parser that does.
